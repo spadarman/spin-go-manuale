@@ -72,8 +72,11 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 }}
 [data-testid="stVerticalBlock"] {{ gap: 0.5rem; }}
 
-/* ---- Via il superfluo di Streamlit (menu, decorazione, footer) ---- */
-#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
+/* ---- Via il superfluo di Streamlit (menu, decorazione, footer) ----
+   La barra degli strumenti (stToolbar) NON va nascosta tutta: nelle versioni recenti di
+   Streamlit contiene il bottone che apre la barra laterale. Si nascondono solo le sue altre parti. */
+#MainMenu, footer, [data-testid="stToolbarActions"], [data-testid="stMainMenu"],
+[data-testid="stAppDeployButton"], [data-testid="stDecoration"],
 [data-testid="stStatusWidget"] {{ display: none !important; }}
 header[data-testid="stHeader"] {{ background: transparent !important; height: 2.4rem; }}
 
