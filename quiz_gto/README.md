@@ -20,6 +20,7 @@ Al primo avvio il database `data/gto.sqlite3` viene creato e riempito con i rang
 | `db.py` | STEP 1: schema SQLite (`gto_ranges`, `user_stats`), importazione CSV, query del quiz. Si usa anche da riga di comando. |
 | `seed_data.py` | Genera `data/gto_ranges_esempio.csv` dai range del manuale (`dati/ranges.js`, 5 spot a 25 bui, senza EV). |
 | `app.py` | STEP 2 e 3: interfaccia mobile-first, logica del quiz, `st.session_state`, statistiche, importazione CSV. |
+| `table_view.py` | Tavolo grafico con le tre posizioni (hero in basso, azioni e fiches degli altri). Prove in `test_table_view.py`. |
 | `.streamlit/config.toml` | Tema scuro dei widget nativi. |
 
 ## Importare i propri range
