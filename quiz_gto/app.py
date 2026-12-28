@@ -25,6 +25,7 @@ import streamlit as st
 
 import db
 import seed_data
+import table_view
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 1. CONFIGURAZIONE PAGINA E CSS
@@ -141,6 +142,9 @@ header[data-testid="stHeader"] {{ background: transparent !important; height: 2.
 .st-key-barra_azioni button:active {{ filter: brightness(1.25); transform: scale(.99); }}
 {"".join(f".st-key-act_{a.replace('-', '_')} button {{ background: {c} !important; }}" for a, c in ACTION_COLORS.items())}
 .st-key-next button {{ background: #2563EB !important; }}
+
+/* ---- Tavolo con le posizioni (table_view.py) ---- */
+{table_view.CSS}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -261,6 +265,10 @@ def fmt_depth(x: float) -> str:
 
 
 def html_header(spot: dict) -> str:
+    """Il tavolo con le posizioni; se la situazione non si riesce a disegnare, i riquadri di testo."""
+    table = table_view.build_table(spot["bb_depth"], spot["hero_position"], spot["pre_action"])
+    if table is not None:
+        return table_view.html_table(table)
     return f"""
     <div class="spot-head">
       <div class="spot-box"><div class="lbl">Stack effettivo</div><div class="val">{fmt_depth(spot['bb_depth'])} BB</div></div>
